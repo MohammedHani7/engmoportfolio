@@ -1197,3 +1197,4 @@ html.pre-on .me {
   .me { animation: none; }
 }
 .hi { display: none; }
+.sp .w { width: auto; margin-inline: 0; }
