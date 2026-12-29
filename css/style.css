@@ -1196,3 +1196,4 @@ html.pre-on .me {
 @media (prefers-reduced-motion: reduce) {
   .me { animation: none; }
 }
+.hi { display: none; }
