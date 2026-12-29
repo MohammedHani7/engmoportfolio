@@ -461,21 +461,36 @@ h2 {
 @media (orientation: portrait) {
   .hero {
     --edge: 1.25rem;
-    min-height: 600px;
-    --w: min(190vw, 100vh);
-    --w: min(190vw, 100svh);
-    --x: calc(50vw - var(--w) * 0.668);
-    background-position: var(--x) 0;
+    min-height: 100svh;
   }
-  /* enlarge so only empty backdrop falls off-screen; the person stays whole and centred */
+  /* photo fills the whole screen height; the empty backdrop is cropped away */
   .me {
     right: auto;
-    left: var(--x);
+    left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    aspect-ratio: auto;
+    object-fit: cover;
+    object-position: 66% 14%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero::after {
+    height: 58%;
+    background: linear-gradient(transparent, rgba(15, 15, 17, 0.55) 45%, rgba(15, 15, 17, 0.92));
   }
   .hc {
-    top: 88px;
+    top: auto;
+    bottom: 1.4rem;
+    left: var(--edge);
     right: var(--edge);
     transform: none;
+  }
+  .nm {
+    top: auto;
+    bottom: 27%;
+    font-size: clamp(3.5rem, 17vw, 8rem);
   }
   .hc h2 {
     font-size: clamp(1.6rem, 7vw, 3.4rem);
